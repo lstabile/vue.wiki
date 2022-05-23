@@ -54,4 +54,22 @@ A continuación creamos un archivo `main.js` en el mismo directorio con la sigui
 console.log('Funcionando')
 ```
 
-Finalemnte hacemos click con el botón derecho en index.html y vamos a `Open with Live Server`.
+Finalmente hacemos click con el botón derecho en `index.html` y vamos a `Open with Live Server`. Esto efectivamente va a abrir nuestro archivo en el navegador donde si vamos a la consola veremos un mensaje de **Vue** aparte del `'Funcionando'` que pusimos nosotros.
+
+```console
+You are running a development build of Vue.
+Make sure to use the production build (*.prod.js) when deploying for production.
+```
+
+A continuación volvemos al `main.js`, borramos el `console.log` y agregamos el siguiente contenido en donde declaramos una constante que llamamos `app` y lo instancias con `Vue.createApp()` el cual recibe un objeto. En dicho objeto creamos un método que se llama `data()` y devuelve un objeto con un atributo que se llama `titulo` el cual vincularemos en nuestra página web.
+
+```javascript
+const app = Vue.createApp({
+    data() { 
+        return {
+            titulo: 'Este es un hola mundo con Vue.js'
+        }
+    }
+})
+```
+
