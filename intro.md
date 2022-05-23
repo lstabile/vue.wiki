@@ -73,3 +73,32 @@ const app = Vue.createApp({
 })
 ```
 
+Para vincular el archivo index.html con la aplicación con **Vue** necesitamos definir otro script desde el html que corresponde a montar nuestra aplicación con **Vue**. El script se corresponde a una línea en la que definimos una constante que llamamos `mountedApp` y le asignamos el valor que retorna `app.mount("#app")` donde el objeto `app` al que se le aplica el mount es el nombre de la constante (definido en `main.js`) que devuelve la función `Vue.createApp()`. Luego, el parámetro `"#app"` se corresponde al id elegido en el `div` dentro del `body` del html. Dentro del mismo mostramos el contenido del atributo titulo del objeto devuelto por la funciono `data()`.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://unpkg.com/vue@3"></script>
+
+    <title>Vue</title>
+</head>
+<body>
+    <div id="app">
+        <h1>{{titulo}}</h1>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        const mountedApp = app.mount('#app');
+    </script>
+</body>
+</html>
+```
+
+
+
