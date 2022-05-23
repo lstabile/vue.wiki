@@ -73,7 +73,7 @@ const app = Vue.createApp({
 })
 ```
 
-Para vincular el archivo index.html con la aplicación con **Vue** necesitamos definir otro script desde el html que corresponde a montar nuestra aplicación con **Vue**. El script se corresponde a una línea en la que definimos una constante que llamamos `mountedApp` y le asignamos el valor que retorna `app.mount("#app")` donde el objeto `app` al que se le aplica el mount es el nombre de la constante (definido en `main.js`) que devuelve la función `Vue.createApp()`. Luego, el parámetro `"#app"` se corresponde al id elegido en el `div` dentro del `body` del html. Dentro del mismo mostramos el contenido del atributo titulo del objeto devuelto por la funciono `data()`.
+Para vincular el archivo index.html con la aplicación con **Vue** necesitamos definir otro script desde el html que corresponde a montar nuestra aplicación con **Vue**. El script se corresponde a una línea en la que definimos una constante que llamamos `mountedApp` y le asignamos el valor que retorna `app.mount("#app")` donde el objeto `app` al que se le aplica el mount es el nombre de la constante (definido en `main.js`) que devuelve la función `Vue.createApp()`. Luego, el parámetro `"#app"` se corresponde al id elegido en el `div` dentro del `body` del html. Dentro del mismo mostramos el contenido del atributo titulo del objeto devuelto por la funciono `data()` en un `h1` haciendo uso de la anotación de **Vue** para tal fin que es con doble llaves `{{ }}`.
 
 ```html
 <!DOCTYPE html>
