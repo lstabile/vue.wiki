@@ -100,5 +100,9 @@ Para vincular el archivo index.html con la aplicación con **Vue** necesitamos d
 </html>
 ```
 
+Otro punto importante a notar es que `Vue.createApp()` se conoce dentro de main.js porque viene del CDN incluido en el archivo `index.html`. El orden de los `script` también son importantes. En el `head` se incluye el CDN con `<script src="https://unpkg.com/vue@3"></script>`, luego al final del `body` se incluye el `main.js` con `<script src="main.js"></script>` y finalmente lo montamos con `<script> const mountedApp = app.mount('#app'); </script>`.
+
+# Renderizar datos de forma declarativa
+
 
 
