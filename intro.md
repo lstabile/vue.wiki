@@ -207,3 +207,38 @@ Generalmente el `v-for` nos pide una `key` de modo que cada elemento de la colec
     <li v-for="(item, index) in servicios" :key="index">{{index + 1}} - {{item}}</li>
 </ul>
 ```
+
+## v-on:click
+
+Nos permite capturar el evento click por ejemplo de un botón. A continuación vamos a modificar la cantidad de saldo de nuestra cuenta haciendo click en un botón para incrementarlo de a 100. Agregamos entonces:
+
+```html
+<hr>
+<button v-on:click="agregarSaldo" >Aumentar Saldo</button>
+```
+
+También podemos escribirlo de forma abreviada utilizando `@` tal como vemos a continuación `<button @click="agregarSaldo">Agregar Saldo</button>`. El método `agregarSaldo` debemos definirlo en nuestro archivo `main.js` de la siguiente manera:
+
+```javascript
+const app = Vue.createApp({
+    data() {
+        return {
+            cuenta: 'Vista',
+            cantidad: 200,
+            estado: true,
+            servicios: ['Transferencias', 'Pagos', 'Giros']
+        }
+    },
+    methods: {
+        agregarSaldo() { 
+            this.cantidad = this.cantidad + 100
+        }
+    }
+})
+```
+
+Como vemos arriba, por medio de `this` podemos acceder al objeto que devuelve la operación `data()`. 
+
+## Desactivar botón
+
+
