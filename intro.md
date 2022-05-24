@@ -152,3 +152,14 @@ Si quisiéramos agregar la referencia al `enlaceYouTube` a un ancla deberíamos 
 ```
 
 De modo que no vamos a usar las dobles llaves cuando se refieran a los atributos en HTML. 
+
+## v-if v-else
+
+`v-if` y `v-else` son directivas para trabajar con datos condicionales, por ejemplo:
+
+```html
+<h2 v-if="activa">Cuenta activada</h2>
+<h2 v-else>Cuenta desactivada</h2>
+```
+En este caso si `activa` vale `true`, se estaría pintando el primer `<h2>` y en caso contrario se estaría pintando el segundo `<h2>`. 
+
