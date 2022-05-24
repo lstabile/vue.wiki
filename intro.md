@@ -198,3 +198,12 @@ const app = Vue.createApp({
 })
 ```
 
+Generalmente el `v-for` nos pide una `key` de modo que cada elemento de la colección sea único. Para el caso de arriba podríamos usar el índice del array como clave (`:key`). El hecho de agregar `:key` lo que estamos haciendo es usar `v-bind` tal como lo vimos arriba en su forma abreviada. A su vez, para utilizar los índices del array declaramos el `v-for` de la siguiente manera `v-for="(item, index) in servicios" :key="index"` de modo que incluso podríamos pintarlo en la página como vemos a continuación:
+
+```html
+<hr>
+<h2>Servicios disponibles:</h2>
+<ul>
+    <li v-for="(item, index) in servicios" :key="index">{{index + 1}} - {{item}}</li>
+</ul>
+```
