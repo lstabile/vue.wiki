@@ -172,3 +172,29 @@ También podríamos tener más de una condición tal como mostramos a continuaci
 </h2>
 <h2 v-else>Sin cantidad: {{cantidad}}</h2>
 ```
+
+## v-for
+
+Podemos recorrer array de objetos con la directiva `v-for`.
+
+```html
+<hr>
+<h2>Servicios disponibles:</h2>
+<ul>
+    <li v-for="item in servicios">{{item}}</li>
+</ul>
+```
+
+```javascript
+const app = Vue.createApp({
+    data() {
+        return {
+            cuenta: 'Vista',
+            cantidad: 200,
+            estado: true,
+            servicios: ['Transferencias', 'Pagos', 'Giros']
+        }
+    }
+})
+```
+
