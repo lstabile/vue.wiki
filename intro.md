@@ -1,6 +1,6 @@
 # Introducción
 
-Vue es un framework progresivo para construir interfaces de usuario ([Vue](https://v3.vuejs.org/guide/introduction.html (opens new window) #)). Se construye sobre HTML, CSS y JavaScript y proveé modelos declarativos y basados en componentes que nos ayudan a desarrollar interfaces de usuario de forma muy eficiente. 
+Vue es un framework progresivo para construir interfaces de usuario ([Vue](https://v3.vuejs.org/guide/introduction.html) ). Se construye sobre HTML, CSS y JavaScript y proveé modelos declarativos y basados en componentes que nos ayudan a desarrollar interfaces de usuario de forma muy eficiente. 
 
 Para trabajar con Vue tenemos dos opciones. La primera es descargárnos las dependencias a través de `npm` como vermos más adelante. La segunda y mucho más sencilla es hacer referencia al CDN desde nuestro sitio web simplemente incluyendo el script `<script src="https://unpkg.com/vue@3"></script>`
 
