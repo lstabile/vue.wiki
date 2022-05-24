@@ -163,3 +163,12 @@ De modo que no vamos a usar las dobles llaves cuando se refieran a los atributos
 ```
 En este caso si `activa` vale `true`, se estaría pintando el primer `<h2>` y en caso contrario se estaría pintando el segundo `<h2>`. 
 
+También podríamos tener más de una condición tal como mostramos a continuación:
+
+```html
+<h2 v-if="cantidad > 100">Cantidad: {{cantidad}}</h2>
+<h2 v-else-if="cantidad <= 100 && cantidad > 0">
+    Cantidad: <span style="color:red">{{cantidad}}</span>
+</h2>
+<h2 v-else>Sin cantidad: {{cantidad}}</h2>
+```
