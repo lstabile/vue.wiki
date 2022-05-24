@@ -102,7 +102,53 @@ Para vincular el archivo index.html con la aplicación con **Vue** necesitamos d
 
 Otro punto importante a notar es que `Vue.createApp()` se conoce dentro de main.js porque viene del CDN incluido en el archivo `index.html`. El orden de los `script` también son importantes. En el `head` se incluye el CDN con `<script src="https://unpkg.com/vue@3"></script>`, luego al final del `body` se incluye el `main.js` con `<script src="main.js"></script>` y finalmente lo montamos con `<script> const mountedApp = app.mount('#app'); </script>`.
 
-# Renderizar datos de forma declarativa
+# Conceptos básicos
+## Renderizar datos de forma declarativa
 
+Las dobles llaves utilizadas en el ejemplo de arriba `{{}}` nos permiten escribir expresiones de JavaScript dentro del HTML. Por ejemplo `<h2>{{cantidad > 1000? 'es mayor a mil.' : 'es menor a mil'<h2>`. Ese valor se debería agregar como atributo al objeto que devuelve la función `data()` de `app`.
 
+## Atributo v-bind
 
+Para crear vínculos reactivos entre nuestros datos y los **"atributos de HTML"** utilizamos una directiva de **Vue** llamada `v-bind`. Volviendo al ejemplo podemos tener los siguiente en nuestro `main.js`.
+
+```javascript
+const app = Vue.createApp({
+    data() {
+        return {
+            cuenta: 'Vista',
+            cantidad: 0,
+            enlaceYoutube: 'https://youtube.com/bluuweb',
+        }
+    }
+})
+```
+Si quisiéramos agregar la referencia al `enlaceYouTube` a un ancla deberíamos usar `<a v-bind:href="enlaceYoutube">Youtube</a>` (abreviado: `<a :href="enlaceYoutube">Youtube</a>`) pues `<a href="{{enlaceYoutube}}">Youtube</a>` no va a funcionar. Quedaría entonces:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://unpkg.com/vue@3"></script>
+
+    <title>Vue</title>
+</head>
+<body>
+    <div id="app">
+        <h1>Mi banco {{titulo}}</h1>
+        <h2>Saldo: {{cantidad}}</h2>
+        <a :href="enlaceYoutube">youtube</a>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        const mountedApp = app.mount('#app');
+    </script>
+</body>
+</html>
+```
+
+De modo que no vamos a usar las dobles llaves cuando se refieran a los atributos en HTML. 
