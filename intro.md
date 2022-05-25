@@ -107,7 +107,7 @@ Otro punto importante a notar es que `Vue.createApp()` se conoce dentro de main.
 
 Las dobles llaves utilizadas en el ejemplo de arriba `{{}}` nos permiten escribir expresiones de JavaScript dentro del HTML. Por ejemplo `<h2>{{cantidad > 1000? 'es mayor a mil.' : 'es menor a mil'<h2>`. Ese valor se debería agregar como atributo al objeto que devuelve la función `data()` de `app`.
 
-## Atributo v-bind
+## v-bind (:)
 
 Para crear vínculos reactivos entre nuestros datos y los **"atributos de HTML"** utilizamos una directiva de **Vue** llamada `v-bind`. Volviendo al ejemplo podemos tener los siguiente en nuestro `main.js`.
 
@@ -117,7 +117,7 @@ const app = Vue.createApp({
         return {
             cuenta: 'Vista',
             cantidad: 0,
-            enlaceYoutube: 'https://youtube.com/bluuweb',
+            enlaceYoutube: 'https://youtube.com/',
         }
     }
 })
@@ -208,7 +208,7 @@ Generalmente el `v-for` nos pide una `key` de modo que cada elemento de la colec
 </ul>
 ```
 
-## v-on:click
+## v-on:click (@click)
 
 Nos permite capturar el evento click por ejemplo de un botón. A continuación vamos a modificar la cantidad de saldo de nuestra cuenta haciendo click en un botón para incrementarlo de a 100. Agregamos entonces:
 
